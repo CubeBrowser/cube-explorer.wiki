@@ -3,11 +3,11 @@
 Attendees: Mark, Phillip (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
 Agenda:
-    a. Philipp to demonstrate user interactions
-    b. Mark wants to discuss thoughts around building UIs, what would Continuum need to drive discussions around this?
+    1. Philipp to demonstrate user interactions
+    2. Mark wants to discuss thoughts around building UIs, what would Continuum need to drive discussions around this?
         * Philipp thinking about leveraging Jupyter dashboards potentially (though it's a work in progress)
-    c. Review actions from previous meetings
-    d. Review github issues (starting next meeting)
+    3. Review actions from previous meetings
+    4. Review github issues (starting next meeting)
 
 1. Philipp update
 	* Philipp's PR shows a clean way to integrate cubes as data sources in HoloViews
