@@ -18,7 +18,7 @@ Minutes:
   * PR is ready to be merged in cube-explorer after review
   * We are now running off Iris and HoloViews master
   * Once PR is merged in, Jean-Luc will make another with doc updates
-  * [ ] **ACTION Mark:** Review the current PR and merge it
+  * [x] **ACTION Mark:** Review the current PR and merge it
   * Cube browser consists of specific support for cubes as datatypes, plus a collection of projection-aware HoloViews Elements; rest of functionality is provided directly by HoloViews
   * Philipp showed demo for new user-level capabilities:
     * Iris cubes now work as a data source
@@ -37,7 +37,7 @@ Minutes:
   * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
   * [ ] **ACTION Mark:** Post issue to cube-explorer around turning time int to datetime string
 3. For future meetings, we'll plan to take a little time to review outstanding github issues and prioritize
-4. [ ] **ACTION Mark:** Upload new data set to the SFTP site
+4. [x] **ACTION Mark:** Upload new data set to the SFTP site
 5. Next steps:
   * Jean-Luc to work with new data sets for new examples
   * Philipp work on cleaning up his prototypes and starting on GitHub issues
@@ -67,7 +67,7 @@ the Continuum team has worked out a fourth way that seems the most feasible: all
    - Mode 3. What looks like a normal web page, with widgets and no code, where users can only do the specific manipulations provided to them.
    The idea is that one first develops proofs of concept in mode 1, then makes common tasks easier to do with a click for mode 2, and eventually (or for some users) access to the code is no longer needed or desirable.  We'll work out an example of this approach in parallel with the underlying library development
 5. Mark added issue #9 to repo that shows user story of data explorer starting with data files
-    * [ ] **ACTION Met:** make the corresponding data available, whether online or via a USB stick through the mail
+    * [x] **ACTION Met:** make the corresponding data available, whether online or via a USB stick through the mail
     * [x] **ACTION Ryan:** Check with IT about secure FTP server for Mark to pass us more data
 6. Deliverables: We should be working towards both having a good set of example stories and associated notebooks in modes 1-3, along with a usable underlying library, by April [early or late April]?
 7. Previous action item review:
