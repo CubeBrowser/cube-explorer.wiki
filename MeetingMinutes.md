@@ -44,7 +44,7 @@ Minutes:
   * Demonstrate using Waffle.io for prioritizing GitHub issues
   * Continuum to provide the UI interface recommendations
   * Renaming proposal: HoloCube class with ```.cube``` alias to get ```.data```
-  * [ ] **ACTION Jim:** Move the Wiki to the main site instead of Continuum fork
+  * [x] **ACTION Jim:** Move the Wiki to the main site instead of Continuum fork
   * [ ] **ACTION Jean-Luc:** Follow up with Mark on repository access
   * [ ] **ACTION Jim:** Set up Waffle.io for prioritizing issues
 
@@ -56,7 +56,7 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
     * Nose tests running
     * Coverage via Coveralls
     * Build fails for Python 3.5 due to issue with Iris
-    * [ ] **ACTION Jean-Luc and Mark:** follow up on Gitter to resolve issue
+    * [x] **ACTION Jean-Luc and Mark:** follow up on Gitter to resolve issue
 2. Iris PR from Philipp has been merged, JupyterHub updated with latest
 3. Building on the three proposals in https://github.com/ContinuumIO/cube-explorer/wiki/Relationship-between-libraries ,
 the Continuum team has worked out a fourth way that seems the most feasible: allow cubes to be just another data storage format, supported just as well as others (Pandas dataframes, etc.). This will allow cubes to be used in any HoloViews element where that makes sense, with no additional custom coding except when support for projections is required. Geo/cartopy-specific Elements can be added for plots that require such projection support, and only the projection-related code will need to be specified in their implementation.  We agreed to move forward with this implementation.
@@ -85,7 +85,7 @@ Additional agenda item: Mark wants to talk about extending the user stories and 
 1. Review action items
     * Resurrecting the original notebook no longer relevant; should consider done
     * Setting up Travis will occur as soon as permission granted; Continuum has authority only to set up on our fork
-    * [ ] **ACTION Met:** Provide Continuum permission to set up Travis and edit Wiki for main repository
+    * [x] **ACTION Met:** Provide Continuum permission to set up Travis and edit Wiki for main repository
     * [x] **ACTION Continuum:** Investigate checkboxes in Wiki
     * [x] **ACTION Continuum:** Investigate Github's template support for PRs -- can we use this for a user story template? Met agrees this is worth investigating.  [Jim/Jean-Luc: On investigation, there's only one template for all PRs or all issues; not clear how to have one just for user stories]
 
@@ -247,7 +247,7 @@ Attending: Mark Hedley, Philip Elson, Jean-Luc Stevens, Philipp Rudiger, James B
    - Initially plan for Met Office to be in charge of merging pull requests into the main repo
    - Make sure this doesn’t slow Continuum down, let them know if we need merge power
    - Continuum will develop on a fork of the repository (now set up as <http://github.com/ContinuumIO/cube-explorer>) and submit PRs to <https://github.com/CubeBrowser/cube-explorer>
-   - [ ] **ACTION Continuum:** Set up Travis CI at both repositories to do continuous integration, including using flake8 to enforce PEP8 compliance for source-code formatting
+   - [x] **ACTION Continuum:** Set up Travis CI at both repositories to do continuous integration, including using flake8 to enforce PEP8 compliance for source-code formatting
    - [x] **ACTION Continuum:** See if Anaconda Cloud will fit our needs for notebook sharing, or whether some other service would be more suitable (e.g. binder?).  Quick static example with HoloViews using Anaconda cloud: https://anaconda.org/jlstevens/test/notebook
    - [x] **ACTION The Met:** resurrect the Met's example notebook environment from October, as a starting point, and pass on a pointer to it <https://github.com/pelson/iris-cube-nav>
    - For consortium members, will need an out-of-the-box installation solution for the software
