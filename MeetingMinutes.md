@@ -35,7 +35,7 @@ Minutes:
 2. Mark question - how to track small issues/requests?
   * Answer: by default, file an issue at the cube-explorer's github site, so that we can keep track of them and prioritize them
   * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
-  * [ ] **ACTION Mark:** Post issue to cube-explorer around turning time int to datetime string
+  * [x] **ACTION Philipp:** Post issue to cube-explorer around turning time int to datetime string
 3. For future meetings, we'll plan to take a little time to review outstanding github issues and prioritize
 4. [x] **ACTION Mark:** Upload new data set to the SFTP site
 5. Next steps:
@@ -45,8 +45,8 @@ Minutes:
   * Continuum to provide the UI interface recommendations
   * Renaming proposal: HoloCube class with ```.cube``` alias to get ```.data```
   * [x] **ACTION Jim:** Move the Wiki to the main site instead of Continuum fork
-  * [ ] **ACTION Jean-Luc:** Follow up with Mark on repository access
-  * [ ] **ACTION Jim:** Set up Waffle.io for prioritizing issues
+  * [x] **ACTION Jean-Luc:** Follow up with Mark on repository access
+  * [x] **ACTION Jim:** Set up Waffle.io for prioritizing issues
 
 # 2016-03-08
 
