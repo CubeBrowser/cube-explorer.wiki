@@ -1,3 +1,50 @@
+# 2016-03-15
+
+Attendees: Mark, Phillip (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+
+Agenda:
+    a. Philipp to demonstrate user interactions
+    b. Mark wants to discuss thoughts around building UIs, what would Continuum need to drive discussions around this?
+        * Philipp thinking about leveraging Jupyter dashboards potentially (though it's a work in progress)
+    c. Review actions from previous meetings
+    d. Review github issues (starting next meeting)
+
+1. Philipp update
+	* Philipp's PR shows a clean way to integrate cubes as data sources in HoloViews
+	* This support has been merged into HoloViews
+	* PR is ready to be merged in cube-explorer after review
+	* We are now running off Iris and HoloViews master
+	* Once PR is merged in, Jean-Luc will make another with doc updates
+	* [ ] **ACTION Mark:** Review the current PR and merge it
+	* Cube browser consists of specific support for cubes as datatypes, plus a collection of projection-aware HoloViews Elements; rest of functionality is provided directly by HoloViews
+	* Philipp showed demo for new user-level capabilities:
+	    * Iris cubes now work as a data source
+            * For plotting on geographic axes, special geo-aware HoloViews Elements are required
+            * Once data has been sampled or reduced down to non-geographic coordinates (e.g. average UK temperature), can now simply use any existing HoloViews element (e.g. Curve)
+	    * Usually will use Iris operations to do such sampling and reducing, before visualizing
+	    * Can use all HoloViews styling options, etc. on geo and non-geo Elements
+	    * Can "slice and dice" data in any way you like and easily plot
+	    * Need to revisit naming conventions (maybe set ```cube.data.cube = cube.data``` for clarity)?
+	    * [ ] **ACTION Philipp:** Create an issue about providing clearer a way to access the underlying cube
+	* Philipp showed example of dashboard layout of notebook
+		* Based on jupyter-incubator/dashboards, but could be extended with either jupyter-incubator/declarativewidgets or regular ipywidgets to allow parameterizing notebooks without writing code.
+		* [ ] **ACTION Continuum:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
+2. Mark question - how to track small issues/requests?
+    * Answer: by default, file an issue at the cube-explorer's github site, so that we can keep track of them and prioritize them
+    * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
+    * [ ] **ACTION Mark:** Post issue to cube-explorer around turning time int to datetime string
+3. For future meetings, we'll plan to take a little time to review outstanding github issues and prioritize
+4. [ ] **ACTION Mark:** Start uploading new data set to the SFTP site
+5. Next steps:
+    * Jean-Luc to work with new data sets for new examples
+    * Philipp work on cleaning up his prototypes and starting on GitHub issues
+    * Demonstrate using Waffle.io for prioritizing GitHub issues
+    * Continuum to provide the UI interface recommendations
+    * Renaming proposal: HoloCube class with ```.cube``` alias to get ```.data```
+    * [ ] **ACTION Jim:** Move the Wiki to the main site instead of Continuum fork
+    * [ ] **ACTION Jean-Luc:** Follow up with Mark on repository access
+    * [ ] **ACTION Jim:** Set up Waffle.io for prioritizing issues
+
 # 2016-03-08
 
 Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
