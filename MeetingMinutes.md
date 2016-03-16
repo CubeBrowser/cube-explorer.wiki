@@ -37,7 +37,7 @@ Minutes:
   * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
   * [ ] **ACTION Mark:** Post issue to cube-explorer around turning time int to datetime string
 3. For future meetings, we'll plan to take a little time to review outstanding github issues and prioritize
-4. [ ] **ACTION Mark:** Start uploading new data set to the SFTP site
+4. [ ] **ACTION Mark:** Upload new data set to the SFTP site
 5. Next steps:
   * Jean-Luc to work with new data sets for new examples
   * Philipp work on cleaning up his prototypes and starting on GitHub issues
