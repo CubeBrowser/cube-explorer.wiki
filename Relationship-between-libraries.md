@@ -132,7 +132,7 @@ Cons:
 
 Notes: 1D or 2D iris Cubes could still be made directly visible with a display hook, which automatically wraps it in a corresponding Element type, higher-dimensional cubes would continue to just display a regular repr.
 
-Proposal IV
+Proposal IV (Current choice)
 -----------
 
 Largely identical to Proposal I but is implemented as a general holoviews data interface. HoloViews now allows both column based and grid based data to be exposed to HoloViews via interface classes. The Iris CubeInterface should just mirror the general API (and GridColumns in particular) leaving some methods unimplemented for now. As the project evolves we can consider exposing slicing, aggregation and sampling methods.
