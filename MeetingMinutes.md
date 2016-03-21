@@ -31,7 +31,7 @@ Minutes:
     * [ ] **ACTION Philipp:** Create an issue about providing clearer a way to access the underlying cube
   * Philipp showed example of dashboard layout of notebook
     * Based on jupyter-incubator/dashboards, but could be extended with either jupyter-incubator/declarativewidgets or regular ipywidgets to allow parameterizing notebooks without writing code.
-    * [ ] **ACTION Continuum:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
+    * [ ] **ACTION Jim:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
 2. Mark question - how to track small issues/requests?
   * Answer: by default, file an issue at the cube-explorer's github site, so that we can keep track of them and prioritize them
   * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
@@ -158,7 +158,7 @@ Next steps:
 1. [x] **ACTION Philipp:** continue documenting code and notebook
 1. [ ] **ACTION Jean-Luc:** Jean-Luc brought up that there is no documentation yet about how to add a new HoloViews element
     * Create documentation on HoloViews website around general element
-    * Create documentation on Cube Explorer  for geo-specific element example that points to HoloViews documentation
+    * Create documentation on Cube Explorer for geo-specific element example that points to HoloViews documentation
 1. [x] **ACTION Jim:** Check with Met Office about posting meeting minutes to repository Wiki
 
 
