@@ -28,7 +28,7 @@ Minutes:
     * Can use all HoloViews styling options, etc. on geo and non-geo Elements
     * Can "slice and dice" data in any way you like and easily plot
     * Need to revisit naming conventions (maybe set ```cube.data.cube = cube.data``` for clarity)?
-    * [ ] **ACTION Philipp:** Create an issue about providing clearer a way to access the underlying cube
+    * [x] **ACTION Philipp:** Create an issue about providing clearer a way to access the underlying cube
   * Philipp showed example of dashboard layout of notebook
     * Based on jupyter-incubator/dashboards, but could be extended with either jupyter-incubator/declarativewidgets or regular ipywidgets to allow parameterizing notebooks without writing code.
     * [ ] **ACTION Jim:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
@@ -60,7 +60,7 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 2. Iris PR from Philipp has been merged, JupyterHub updated with latest
 3. Building on the three proposals in https://github.com/ContinuumIO/cube-explorer/wiki/Relationship-between-libraries ,
 the Continuum team has worked out a fourth way that seems the most feasible: allow cubes to be just another data storage format, supported just as well as others (Pandas dataframes, etc.). This will allow cubes to be used in any HoloViews element where that makes sense, with no additional custom coding except when support for projections is required. Geo/cartopy-specific Elements can be added for plots that require such projection support, and only the projection-related code will need to be specified in their implementation.  We agreed to move forward with this implementation.
-    * [ ] **ACTION Philipp:** Mine proposals 1-3 for any functionality that will not be addressed by proposal 4, filing issues describing each item so that we can decide whether to address it later.
+    * [x] **ACTION Philipp:** Mine proposals 1-3 for any functionality that will not be addressed by proposal 4, filing issues describing each item so that we can decide whether to address it later.
 4. Meanwhile, we should work out a complete story of how a geographic data user would use this approach.  We agreed that there are three "modes" that a notebook could support:
    - Mode 1. A standard notebook, where users are expected to edit code cells to get things done
    - Mode 2. A notebook with widgets, such that a certain set of common operations can be performed on data without editing the code, but access to the code cells remains available for anyone who wants to, and
