@@ -1,3 +1,35 @@
+# 2016-03-22
+
+The meeting was cancelled this week, but we'll still go over progress here.
+
+1. Remaining outstanding actions from previous meetings:
+   * Jean-Luc: create documentation for how add a new HoloViews element, both in general and specifically for geo applications [in progress]
+   * The Met: Use the repo's wiki to create a template for a user story
+   * Jim: Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met. [should be ready for next meeting]
+    
+2. All other previously outstanding actions have been addressed and marked completed:
+   * Mark: Review the current PR and merge it
+   * Philipp: Create an issue about providing clearer a way to access the underlying cube
+   * Philipp: Post issue to cube-explorer around turning time int to datetime string
+   * Mark: Upload new data set to the SFTP site
+   * Jim: Move the Wiki to the main site instead of Continuum fork
+   * Jean-Luc: Follow up with Mark on repository access
+   * Jim: Set up Waffle.io for prioritizing issues
+   * Jean-Luc,Mark: follow up on Gitter to resolve issue with Iris for Python 3.5
+   * Philipp: Mine proposals 1-3 for data storage for any functionality that will not be addressed by the new proposal 4
+   * Met: Make new dataset available, whether online or via a USB stick through the mail
+   * Met: Provide Continuum permission to set up Travis and edit Wiki for main repository
+   * Continuum: Set up Travis CI at both repositories to do continuous integration
+
+3. The "waffle board" (aka kanban board or issue board) at https://waffle.io/CubeBrowser/cube-explorer (also linked from the "ready" badge at https://github.com/CubeBrowser/cube-explorer) now lists our current tasks in priority order, including items that are:
+    * Done (issues closed in the past week)
+    * In Progress (which should each be assigned to a specific person who is working on it)
+    * Ready (available to work on, either by anyone or by a specific person)
+    * on a Wishlist (longer-term projects, not expected to be addressed fully soon)
+
+    Within each category, the items on top are meant to be top priority, at least for that person.  Anyone should be able to see what our current priorities are, and those with admin access should be able to drag the issues around to re-categorize or re-prioritize them.  We'll go over these (and previous minutes) at the start of each meeting now.  If you look over these issues you should be able to get a good sense of what we're working on and which things are waiting on something before progress can be made (which is usually clear when looking at the last comment on any of the issues In Progress).
+
+
 # 2016-03-15
 
 Attendees: Mark, Phillip (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
