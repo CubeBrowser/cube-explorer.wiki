@@ -22,7 +22,7 @@ A. Exporting individual notebook cells: HoloViews already supports static export
 
 B. Exporting entire notebooks: Holoviews also already supports generating a static HTML page, embedding all of the notebook's content but customizing the look and feel.  For example, see any of the IOAM documentation pages, such as http://ioam.github.io/imagen/ and http://holoviews.org.  Those pages are built directly from an executed notebook using Sphinx, giving a static view of the notebooks' contents.  Even though they are static, they include animations and widgets that select from pre-rendered images.  Those pages show the code cells, but it's easy to hide them if desired, in such a static copy.
 
-Of course, for option B, only relatively small datasets are feasible, because all of the data is hex-encoded and sent to the browser when the page loads, not dynamically.  Option B also defaults to a linear (top to bottom) organization, and it is difficult to arrange things into layouts like dashboards.
+Of course, for option B, only relatively small datasets are feasible, because all of the data is hex-encoded and sent to the browser when the page loads, not dynamically, which will quickly generate impractically large HTML files.  Option B also defaults to a linear (top to bottom) organization, and it is difficult to arrange things into layouts like dashboards.
 
 ## Dynamic approaches
 
