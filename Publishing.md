@@ -24,7 +24,7 @@ B. Exporting entire notebooks: Holoviews also already supports generating a stat
 
 C. Building from a template:  We could try working out a good workflow for combining option A. with an HTML templating package like jinja2 -- separately make a template for a web page with content arranged as you like, leaving hooks where auto-exported HoloViews output will be used.  This approach would allow full control over the output, but seems fiddly and would require a good bit of work for every new layout, which doesn't seem very much in the spirit of HoloViews.
 
-Of course, for option B, only relatively small datasets are feasible, because all of the data is hex-encoded and sent to the browser when the page loads, not dynamically, which will quickly generate impractically large HTML files.  Option B also defaults to a linear (top to bottom) organization, and it is difficult to arrange things into layouts like dashboards.
+Of course, for any of the static options, and certainly option B, only relatively small datasets are feasible, because all of the data is hex-encoded and sent to the browser when the page loads, not dynamically, which will quickly generate impractically large HTML files.  Option B also defaults to a linear (top to bottom) organization, and it is difficult to arrange things into layouts like dashboards.  It might be practical to separate the images from the main page in this approach, but it will still require pre-rendering all content that can be viewed.
 
 ## Dynamic approaches
 
