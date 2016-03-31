@@ -28,8 +28,10 @@ Of course, for any of the static options, and certainly option B, only relativel
 
 ## Dynamic approaches
 
-A. JupyterHub: If it's ok to allow arbitrary Python code execution (in a somewhat controlled environment), then we can use our JupyterHub server.  I'm not sure if there's a way to hide the code cells, but that might be possible.  But the toolbars, etc. will be visible, and this option is probably not appropriate for wider distribution beyond collaborating researchers.
+A. Passing notebooks:  Any .ipynb file can be passed around, and edited or run by anyone.  As long as you're in a shared environment with the same installed versions and referring to external (not local copies) of datasets, it should work.  You can also tag the .ipynb file with the conda environment in which the notebook was run, for replicating across different environments.
 
-B. [Jupyter Dynamic Dashboards](https://github.com/jupyter-incubator/dashboards): Stores metadata in a notebook that specifies how output cells should be arranged on the page, hiding code cells (entirely), and providing a polished dashboard interface.  Uses a server separate from the Jupyter server, but supporting the same API, which lets it use the same notebooks while restricting access and permissions.  Highly secure versions are still in the works; not sure about how far in the future.
+B. JupyterHub: If it's ok to allow arbitrary Python code execution (in a somewhat controlled environment), then we can use our JupyterHub server.  I'm not sure if there's a way to hide the code cells, but that might be possible.  But the toolbars, etc. will be visible, and this option is probably not appropriate for wider distribution beyond collaborating researchers.
 
-Others?
+C. [Jupyter Dynamic Dashboards](https://github.com/jupyter-incubator/dashboards): Stores metadata in a notebook that specifies how output cells should be arranged on the page, hiding code cells (entirely), and providing a polished dashboard interface.  Uses a server separate from the Jupyter server, but supporting the same API, which lets it use the same notebooks while restricting access and permissions.  Highly secure versions are still in the works; not sure about how far in the future.
+
+We'll need to show ways of selecting the data using widgets, improving the ipywidget support.
