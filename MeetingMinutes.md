@@ -1,3 +1,79 @@
+# 2016-04-05 (draft)
+
+Attendees: Mark, TBA (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+
+Agenda:
+
+* Review actions from previous meetings
+* Review waffle.io board (github issues)
+* Dashboard demo?
+* Review requirements for minimal viable product
+
+# 2016-03-31
+
+Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
+
+1. Went over minutes from last meeting
+   * Mark agreed that all items listed in section 2 have been addressed
+
+2. Actions carried forward
+   * Jean-Luc: documentation (not high priority yet)
+   * Met: user story template
+
+3. Jim reviewed new waffle.io board setup
+   * Everyone generally happy with the interface, keeping track of tasks
+   * Decided that items in `In Progress` should always be assigned to specific team members, either the person working on it (for issues) or the person needing to review it (for PRs).  Multiple people can be assigned, where appropriate.
+
+4. Jean-Luc demoed notebook on JupyterHub that uses new datasets from the Met
+   * Given that each notebook will use a gigabyte or so of the 4GB on the AWS node, it's likely to be usable by about 2-3 people simultaneously
+   * Question: If you want to normalize data over a range of frames that could be extremely large (even if only showing a few frames from this set, in any given run), is there a way to query Iris for the maximum and minimum data values without having to load all of the data?
+      * Feedback from Met - not currently.
+      * In practice, users would typically provide fixed limits using their domain knowledge
+      * [ ] **ACTION: Continuum**: Make example turn off the auto ranging, using an appropriate fixed range instead
+   * [ ] **ACTION: Jean-Luc**: Instead of having an explicit set of names mapping to possible data items, can this list be extracted from labels in the data itself, to make it simpler to explore a new dataset?
+   * **Question Met**: Would like to add coastlines to data for each plot - how do I have a callback for this?
+      * Jean-Luc showed using the * operator to overlay coastlines (or any other plot item) on plot
+      * Jim asked how one would make the coastlines thicker, and Philipp answered that it should just be a plot option, but that part of the GeoFeature interface hasn't been completed yet
+   * **Met feedback**: Cube coordinates have information about their "native" projection, so usually one would ask them what that is to create an initial default
+      * Plots usually come out as a square if they are in the native projection
+   * Jean-Luc and Philipp asked about the issue of guessing bounds, and the Met indicated that there was internal controversy around it, so we should postpone addressing that for now
+   * Showing new frames as widgets were adjusted was slow and laggy; will need to focus on avoiding creation of unused objects for large data sets only sparsely utilised
+   * **Met feedback**: We'll need to evaluate this functionality and be able to identify where capabilities are falling short.  Continuum: github issues interface should work well, along with the waffle board
+   * [ ] **ACTION: Continuum**: Create an issue and assign it to Mark, asking whether Iris cubes have ability to declare ranges as metadata that HoloViews can then discover
+
+5. Went over the specific issues on the waffle.io board:
+   * Issue #3 - close out, can reopen if needed
+   * Issue #7 - close out when notebook is pushed
+   * Issue #19 - discussion
+      * **Met feedback**: OK to leave as is because there are very clear and specific costs but only broad and generic benefits identified so far
+      * Can we just assume that .data on a holocube will return a cube? Will come back and discuss offline.
+   * Four PRs (#30, #28, #25, #27) for Jean-Luc to review and merge
+      * Philipp had questions about tick options - don't worry about this right now, file an issue about it
+
+6. Matt H. asked for feedback on current status
+   * Mark happy we're making a lot of good progress
+   * Mark has a two-week period where he can get access to resource on his end, would like to get some time working together to create some clear, compelling demonstrations
+      * Apr. 18 - 29 targeted time for getting Met developers and Continuum working together
+      * Focused on user experience, especially for those with less Python expertise
+   * Can we get key functionality in place before that point to set it up?
+   * Can we have Philipp visit for a week if possible, and Jean-Luc join for the first couple of days then for a couple of days in the next week, while answering some questions remotely as they come up?
+
+7. Jim discussed his action about transforming notebooks into shareable documents (on Wiki page)
+   * Question: how important is making demos for "the public" as an initial use case?  Answer: for now let's put that aside, and focus on teams of collaborating researchers (which should greatly simplify security concerns)
+   * For now, we'll focus on a linear notebook flow as the first pass (requirement #1)
+   * More ambitious transformations a la nbpresent are out of scope for this phase of the project
+   * **Met feedback**: Static approaches A and B should cover most of our needs; static option C can be postponed until some future project focused on generating public-visible content
+   * For the dynamic approaches, before discussing them we inserted a new option at the front: sharing notebooks directly (option A)
+   * Dynamic option A will be the default approach, where one can either attach the conda environment to the notebook, or just us a shared environment with similar packages and using shared data sources, so that anyone can run each other's notebooks
+   * Dynamic option B, JupyterHub, will be useful for collaborators not on the same filesystem, especially if we can eventually get JupyterHub installed on the same servers as the data stores -- then people can work remotely without ever needing to send the data over a network, only the resulting plots and images
+   * For both dynamic options A and B, we do need some basic widgets for easier up-front parameter setting (file/path selection, dataset choices, etc.), so that even if code cells are not hidden, recipients of notebooks can ignore the code and just follow what the widgets have been set up to do.
+   * For dynamic option C, it would be great to have a quick prototype demonstrating some of the possible functionality *before* investing significant time in supporting it.  The dashboard approach could be very useful, but we don't want supporting it to distract from getting the key technical components and basic user workflows in place and fully vetted as being usable
+   * [ ] **ACTION Continuum**: Put together demo for dashboards just to show possibilities
+   * Dynamic option C, Jupyter Dynamic Dashboards
+   * Question from Jean-Luc: How important is it to use remote data sources, given that they have been unreliable and problematic so far? Answer from the Met: not currently on the critical path; it's ok to keep showing examples based on a local file
+   * Question from Philipp: How big can the data get?  Answer from Mark: Can be extremly large (e.g. 500-700GB)  With that in mind, how the data is organized and access is likely to be important
+   * [ ] **ACTION Continuum:** Open a github issue outlining the key performance-limiting steps for cube data, so that we can evaluate which ones of them will be issues in practice that we need to optimize for.
+
 # 2016-03-22
 
 The meeting was cancelled this week, but we'll still go over progress here.
@@ -63,7 +139,7 @@ Minutes:
     * [x] **ACTION Philipp:** Create an issue about providing clearer a way to access the underlying cube
   * Philipp showed example of dashboard layout of notebook
     * Based on jupyter-incubator/dashboards, but could be extended with either jupyter-incubator/declarativewidgets or regular ipywidgets to allow parameterizing notebooks without writing code.
-    * [ ] **ACTION Jim:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
+    * [x] **ACTION Jim:** Investigate options for making dashboard-like interfaces, whether based on notebooks or separately using HTML, and prepare a summary to discuss with the Met.
 2. Mark question - how to track small issues/requests?
   * Answer: by default, file an issue at the cube-explorer's github site, so that we can keep track of them and prioritize them
   * It may also be appropriate to file an issue at the HoloViews github site, if the issue is general and there's a clear change or fix that's appropriate to make in the underlying holoviews code
