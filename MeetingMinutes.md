@@ -29,8 +29,8 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Question: If you want to normalize data over a range of frames that could be extremely large (even if only showing a few frames from this set, in any given run), is there a way to query Iris for the maximum and minimum data values without having to load all of the data?
       * Feedback from Met - not currently.
       * In practice, users would typically provide fixed limits using their domain knowledge
-      * [ ] **ACTION: Jean-Luc**: Make example turn off the auto ranging, using an appropriate fixed range instead
-   * [ ] **ACTION: Jean-Luc**: Instead of having an explicit set of names mapping to possible data items, can this list be extracted from labels in the data itself, to make it simpler to explore a new dataset?
+      * [x] **ACTION: Jean-Luc**: Make example turn off the auto ranging, using an appropriate fixed range instead
+   * [x] **ACTION: Jean-Luc**: Instead of having an explicit set of names mapping to possible data items, can this list be extracted from labels in the data itself, to make it simpler to explore a new dataset?
    * **Question Met**: Would like to add coastlines to data for each plot - how do I have a callback for this?
       * Jean-Luc showed using the * operator to overlay coastlines (or any other plot item) on plot
       * Jim asked how one would make the coastlines thicker, and Philipp answered that it should just be a plot option, but that part of the GeoFeature interface hasn't been completed yet
