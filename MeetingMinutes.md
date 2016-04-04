@@ -29,7 +29,7 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Question: If you want to normalize data over a range of frames that could be extremely large (even if only showing a few frames from this set, in any given run), is there a way to query Iris for the maximum and minimum data values without having to load all of the data?
       * Feedback from Met - not currently.
       * In practice, users would typically provide fixed limits using their domain knowledge
-      * [ ] **ACTION: Continuum**: Make example turn off the auto ranging, using an appropriate fixed range instead
+      * [ ] **ACTION: Jean-Luc**: Make example turn off the auto ranging, using an appropriate fixed range instead
    * [ ] **ACTION: Jean-Luc**: Instead of having an explicit set of names mapping to possible data items, can this list be extracted from labels in the data itself, to make it simpler to explore a new dataset?
    * **Question Met**: Would like to add coastlines to data for each plot - how do I have a callback for this?
       * Jean-Luc showed using the * operator to overlay coastlines (or any other plot item) on plot
@@ -39,7 +39,7 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Jean-Luc and Philipp asked about the issue of guessing bounds, and the Met indicated that there was internal controversy around it, so we should postpone addressing that for now
    * Showing new frames as widgets were adjusted was slow and laggy; will need to focus on avoiding creation of unused objects for large data sets only sparsely utilised
    * **Met feedback**: We'll need to evaluate this functionality and be able to identify where capabilities are falling short.  Continuum: github issues interface should work well, along with the waffle board
-   * [ ] **ACTION: Continuum**: Create an issue and assign it to Mark, asking whether Iris cubes have ability to declare ranges as metadata that HoloViews can then discover
+   * [ ] **ACTION: Philipp**: Create an issue and assign it to Mark, asking whether Iris cubes have ability to declare ranges as metadata that HoloViews can then discover
 
 5. Went over the specific issues on the waffle.io board:
    * Issue #3 - close out, can reopen if needed
@@ -68,11 +68,11 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Dynamic option B, JupyterHub, will be useful for collaborators not on the same filesystem, especially if we can eventually get JupyterHub installed on the same servers as the data stores -- then people can work remotely without ever needing to send the data over a network, only the resulting plots and images
    * For both dynamic options A and B, we do need some basic widgets for easier up-front parameter setting (file/path selection, dataset choices, etc.), so that even if code cells are not hidden, recipients of notebooks can ignore the code and just follow what the widgets have been set up to do.
    * For dynamic option C, it would be great to have a quick prototype demonstrating some of the possible functionality *before* investing significant time in supporting it.  The dashboard approach could be very useful, but we don't want supporting it to distract from getting the key technical components and basic user workflows in place and fully vetted as being usable
-   * [ ] **ACTION Continuum**: Put together demo for dashboards just to show possibilities
+   * [ ] **ACTION Philipp**: Put together demo for dashboards just to show possibilities, both for the simplest "just add a few widgets" approach, plus a more ambitious dashboard layout
    * Dynamic option C, Jupyter Dynamic Dashboards
    * Question from Jean-Luc: How important is it to use remote data sources, given that they have been unreliable and problematic so far? Answer from the Met: not currently on the critical path; it's ok to keep showing examples based on a local file
    * Question from Philipp: How big can the data get?  Answer from Mark: Can be extremly large (e.g. 500-700GB)  With that in mind, how the data is organized and access is likely to be important
-   * [ ] **ACTION Continuum:** Open a github issue outlining the key performance-limiting steps for cube data, so that we can evaluate which ones of them will be issues in practice that we need to optimize for.
+   * [ ] **ACTION Philipp:** Open a github issue outlining the key performance-limiting steps for cube data, so that we can evaluate which ones of them will be issues in practice that we need to optimize for.
 
 # 2016-03-22
 
