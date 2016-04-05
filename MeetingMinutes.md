@@ -1,12 +1,12 @@
 # 2016-04-05 (draft)
 
-Attendees: Mark, TBA (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
 Agenda:
 
 * Review actions from previous meetings
 * Review waffle.io board (github issues)
-* Dashboard demo?
+* Dashboard demo
 * Review requirements for minimal viable product
 
 # 2016-03-31
@@ -39,7 +39,7 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Jean-Luc and Philipp asked about the issue of guessing bounds, and the Met indicated that there was internal controversy around it, so we should postpone addressing that for now
    * Showing new frames as widgets were adjusted was slow and laggy; will need to focus on avoiding creation of unused objects for large data sets only sparsely utilised
    * **Met feedback**: We'll need to evaluate this functionality and be able to identify where capabilities are falling short.  Continuum: github issues interface should work well, along with the waffle board
-   * [ ] **ACTION: Philipp**: Create an issue and assign it to Mark, asking whether Iris cubes have ability to declare ranges as metadata that HoloViews can then discover
+   * [x] **ACTION: Philipp**: Create an issue and assign it to Mark, asking whether Iris cubes have ability to declare ranges as metadata that HoloViews can then discover
 
 5. Went over the specific issues on the waffle.io board:
    * Issue #3 - close out, can reopen if needed
@@ -68,7 +68,7 @@ Attendees: Mark, Niall (Met); Jim, Jean-Luc, Philipp, Ryan, Matt H. (Continuum)
    * Dynamic option B, JupyterHub, will be useful for collaborators not on the same filesystem, especially if we can eventually get JupyterHub installed on the same servers as the data stores -- then people can work remotely without ever needing to send the data over a network, only the resulting plots and images
    * For both dynamic options A and B, we do need some basic widgets for easier up-front parameter setting (file/path selection, dataset choices, etc.), so that even if code cells are not hidden, recipients of notebooks can ignore the code and just follow what the widgets have been set up to do.
    * For dynamic option C, it would be great to have a quick prototype demonstrating some of the possible functionality *before* investing significant time in supporting it.  The dashboard approach could be very useful, but we don't want supporting it to distract from getting the key technical components and basic user workflows in place and fully vetted as being usable
-   * [ ] **ACTION Philipp**: Put together demo for dashboards just to show possibilities, both for the simplest "just add a few widgets" approach, plus a more ambitious dashboard layout
+   * [x] **ACTION Philipp**: Put together demo for dashboards just to show possibilities, both for the simplest "just add a few widgets" approach, plus a more ambitious dashboard layout
    * Dynamic option C, Jupyter Dynamic Dashboards
    * Question from Jean-Luc: How important is it to use remote data sources, given that they have been unreliable and problematic so far? Answer from the Met: not currently on the critical path; it's ok to keep showing examples based on a local file
    * Question from Philipp: How big can the data get?  Answer from Mark: Can be extremly large (e.g. 500-700GB)  With that in mind, how the data is organized and access is likely to be important
