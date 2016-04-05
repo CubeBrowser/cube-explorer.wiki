@@ -1,13 +1,91 @@
-# 2016-04-05 (draft)
+# 2016-04-12 (draft)
+
+Attendees: Mark, TBD (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+
+1. Agenda:
+
+  * Action items review (Jim)
+  * Waffle board review (Jim)
+  * Review priority items for 0.1.0
+  * AOB
+
+
+# 2016-04-05
 
 Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
-Agenda:
+1. Agenda:
 
-* Review actions from previous meetings
-* Review waffle.io board (github issues)
-* Dashboard demo
-* Review requirements for minimal viable product
+  * Action items review (Jim)
+  * Waffle board review (Jim)
+  * Co-located cube demo (Jean-Luc)
+  * Review requirements for version to be in place before the upcoming sprint (Ryan, Mark)
+  * Dashboard demo (Philipp)
+  * AOB
+
+2. Action items review -- 2 currently outstanding:
+
+  * Philipp: create issue as an overview and prioritization of the key performance-limiting steps
+  * Jean-Luc/Jim: Documentation
+
+3. Waffle board review
+
+  * `Discussion` column is for blocked items that need feedback from Met; now renamed to `Blocked`
+  * **PR #28** OK to merge
+  * **Issue #19** moved to Discussion
+  * **Issue #33** being worked
+  * **Issue #9** needs more thought by Jim
+  * **Issue #13** moved to In Progress - linked to PR #28
+  * **Issue #35** moved to Discussion
+  * **Issue #24** assigned to Philipp and moved to Ready
+        
+4. Jean-Luc demo of colocated cube (**PR #37**)
+
+  * [ ] **ACTION Continuum**: Jean-Luc schedule time with Mark on Gitter to select subsets of data to focus on in the notebook
+  * **Question:** Does Met want tab completion for cubes available in a notebook, which would work if we use a Layout to hold an index to our cubes, or would they rather just use standard dictionaries?  
+    **Answer:** Not yet clear; probably best to show both ways and let us decide
+  * [ ] **ACTION Continuum**: Put together and maintain a list of key design decisions (with pros/cons) on the Wiki that we can visit during the upcoming sprint, getting feedback from a larger group so that we can be more certain of our choices
+  * **Question:** What should happen for data cubes that have no name declared, many of which seem not to have any meaningful data?  
+    **Answer:** We expect to guide users into fixing the cubes before supplying them to the cube-browser, adding information like names wherever needed.
+  * **Question:** Given that many of the names in the sample cubes have fairly long and unwieldy names, is it important to provide an alias/shorthand system, partially to simplify the notebook code but more importantly to avoid formatting issues when objects are labeled with these names in the notebook?  
+    **Answer:** For now, let's leave data cube names exactly as they are declared in the cube, including underscores, etc., so that they unambiguously refer to the specific quantities declared.  We can revisit this issue later, perhaps in the context of exporting visualizations for external use.
+  * **Issue:** There are a lot of conventions that people generally follow for expected ranges, plot types, colormaps, etc.  HoloViews has extensive support for defining such defaults, but we'll need examples of how to do it to see if the existing support is sufficient for this work.
+  * [ ] **ACTION Continuum**: Come up with 3-4 examples of providing default colormaps for certain plot types, providing expected ranges of certain dimensions, etc.
+  * **Issue:** Current notebooks show warped plots, probably because the coastlines are declared in a different projection than data on which they are overlaid.  
+  * [ ] **ACTION Philipp**: Declare GeoFeature to be an annotation, to see if that's sufficient for plots to be shown in their native (typically rectangularly shaped) projection.  If that takes care of everything, great; otherwise file an issue asking Mark for sample code for extracting and applying the native projection.
+  * [ ] **ACTION Continuum**: Make colorbars visible by default, though of course they can then be turned off
+  * [ ] **ACTION Continuum**: Investigate making `nbagg` the default Matplotlib backend to provide interactivity.  In other projects requiring interactivity, we have used Bokeh because it provides much more powerful capabilities, but nbagg should provide at least some interactivity in a way compatible with cartopy.  nbagg is already supported by adding `%output backend='matplotlib:nbagg'` after `hv.notebook_extension()` in any notebook; e.g. try it on `Introduction.ipynb` in the holoviews distribution.  Issues:
+    1. Though the plot sizing looks fine for Introduction.ipynb, when tried today with a GeoFeature from the co-located cube example, the plot was very small with a lot of whitespace around it.
+    2. The "Figure 1" bar across the top is distracting; is there a way to remove that?
+    3. Not sure if the toolbar can be moved to be vertical along the left or right side, to be less distracting?
+
+5. Discuss MVP requirements for the 0.1.0 version:
+
+  * [ ] **ACTION Jim:** Provide overview documentation for getting started with with cube browser as a developer - what should people read to get started?
+  * [ ] **ACTION Philipp:** Provide an index to the current notebook examples, plus a wiki page of known issues with brief explanations (mostly just liking to github issues)
+  * Users will be involved - thinking about plot types and how to lay out plots
+  * [ ] **ACTION Mark:** Schedule 1.5-2 hour call on Friday Apr. 29 to wrap up the sprint, to include users in prioritization process (see below)
+
+6. Philipp demo of using widgets to control subsequent content and Dynamic Dashboards
+
+  * To make adding widgets easier, Philipp created a new package paramnb (https://github.com/ioam/paramnb) encapsulating code developed in a previous project to provide Jupyter widgets for param.Parameterized objects and adding control over blocking execution of subsequent cells until widgets have been set by the user in this cell.
+  * Philipp demoed how to use paramnb to set up widgets in a notebook to select a dataset and to select specific items to plot from within that dataset
+  * Philipp demoed how to launch a Dynamic Dashboard based on that notebook, and how to rearrange the cells on screen to make a useful layout
+  * Jean-Luc suggested that if we're using a Parameterized object primarily to hold parameter values that will be used in separate code, we can do that more cleanly by having the paramnb's code cell complete its execution and pass control to the next code cell (which can then read parameter values from that object), rather than suggesting that users embed their code into a callback function in the same cell.  Philipp agreed that this approach would be both simpler for users to code and will let them arrange the widgets on the page more naturally (with less wasted whitespace).
+  * [ ] **ACTION: Philipp:**  send out a notebook to all of us to try out as a dashboard test case, including:
+    1. A conda environment attached as metadata
+    2. Short explanation of how to recreate that environment locally
+    3. Instructions for how to launch the notebook as a dashboard
+  * [ ] **ACTION: All:** Once notebook to run as a dashboard has been received, try it out and file issues about rough edges or ideas for how to use such dashboards in the project
+
+7. All other business
+
+  * [x] **ACTION Jim:** Give Mark instructions about how to tag items as required for the sprint.  Instructions: In either waffle.io or the Github interface, just click on "Milestone" and select `0.1.0` (the version number I arbitrarily selected for this sprint) or `Post-v0.1.0`. `0.1.0` thus means "before this sprint starts (if possible)", and `Post-v0.1.0` means "not sure when we'll get to this, but certainly not until the sprint is over".  If you want, you can create another milestone `Someday` to hold things that you don't expect to be in this phase at all, but still want to keep track of.
+  * [ ] **ACTION Mark:** Label all items on the waffle board to be labeled as either `0.1.0`, `Post-v0.1.0`, or possibly `Someday`.
+  * At the end of the sprint, we'll do the same task again, but now sorting into "in this phase (if possible)" (e.g. `0.2.0`) and "for a future phase" (`Post-v0.2.0').
+  * [x] **ACTION Jean-Luc:** Add an issue specifically about greatly improving the speed of scrubbing through slider widgets with dynamic maps when the underlying data fetching or plot drawing is slow -- need to make a quick fix before the sprint, whether that means to add throttling to discard events before the last one, or else to rely on an update button.  May need to try out both approaches during the sprint and get user feedback, if there's no clear winner beforehand. (Now issue #39.)
+  * [ ] **ACTION Ryan:** Make a summary of hours spent and remaining in time for the 29 April re-prioritization meeting, to help us be realistic about how much work can be scheduled during the rest of this phase.
+
 
 # 2016-03-31
 
