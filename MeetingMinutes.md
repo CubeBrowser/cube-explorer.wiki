@@ -41,7 +41,7 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
         
 4. Jean-Luc demo of colocated cube (**PR #37**)
 
-  * [ ] **ACTION Continuum**: Jean-Luc schedule time with Mark on Gitter to select subsets of data to focus on in the notebook
+  * [x] **ACTION Continuum**: Jean-Luc schedule time with Mark on Gitter to select subsets of data to focus on in the notebook
   * **Question:** Does Met want tab completion for cubes available in a notebook, which would work if we use a Layout to hold an index to our cubes, or would they rather just use standard dictionaries?  
     **Answer:** Not yet clear; probably best to show both ways and let us decide
   * [ ] **ACTION Continuum**: Put together and maintain a list of key design decisions (with pros/cons) on the Wiki that we can visit during the upcoming sprint, getting feedback from a larger group so that we can be more certain of our choices
