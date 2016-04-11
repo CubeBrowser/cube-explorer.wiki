@@ -1,0 +1,5 @@
+
+
+This page is designed to collect suggestions and feedback to improve the user experience. Suggestions on this page may require substantial user input and discussion as the appeal of these proposals may vary significantly according to personal taste, prefered coding style and so on.
+
+* *Tab-completable cube collections*. A typical notebook is expected to handle a number of different cubes and it would be desirable to have easy access to them. One simple and well-understood approach would be to collect the cubes into a dictionary (called ``cubes`` for instance). This is simple and understandable but is less easy to use in the notebook than an object that supports tab-completion for quick and easy access. HoloViews offers ``Layout`` containers with easy tab-access and it is easy to build other containers with tab-completion facilities. Whether tab-completion is desired is a decision that will need the opinions of many notebook users who work with cubes on a regular basis.
