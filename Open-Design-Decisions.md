@@ -1,6 +1,6 @@
 This wiki page collects together all issues involving general design decisions that should be considered during the code sprint, including various naming issues. Each bullet point links to the relevant issue and includes a brief description of the decision that needs to be made.
 
-
+For issues dealing with user experience, please visit the [[User experience and feedback]] page.
 
 * *Naming this project* ([#41](https://github.com/CubeBrowser/cube-explorer/issues/41))
 
