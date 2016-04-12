@@ -4,3 +4,4 @@ Wiki for the cube-explorer project.
 * [[Relationship between libraries]]
 * [[Publishing]]
 * [[User experience and feedback]]
+* [[Open Design Decisions]]
