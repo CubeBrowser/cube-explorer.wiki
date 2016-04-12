@@ -19,3 +19,9 @@ This issue discusses the desired default normalization behaviour. One suggestion
 This issue suggests a library of dimensions presets with standardized names, units and ranges defined. This could offer a way to easily define normalization ranges. In addition, the user might be able to define their own set of dimension presets at the top of each notebook.
 
 In addition, one proposal [Consider adding dimension ranges to iris Cube metadata](https://github.com/CubeBrowser/cube-explorer/issues/34) was rejected based on input from the Iris developers.
+
+Other design issues:
+
+* *Supporting slicing and indexing semantics* ([#12](https://github.com/CubeBrowser/cube-explorer/issues/12))
+
+This issue is marked as an enhancement and the decision needs to be made whether ``__getitem__`` should be supported in a way that fits in well with the semantics used in HoloViews.
