@@ -1,13 +1,73 @@
-# 2016-04-12 (draft)
+# 2016-04-18 - 2016-04-29 (draft)
 
-Attendees: Mark, TBD (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+Met Office Sprint; notes to be added here
+
+
+
+# 2016-04-12
+
+Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
 1. Agenda:
 
-  * Action items review (Jim)
-  * Waffle board review (Jim)
-  * Review priority items for 0.1.0
-  * AOB
+* Action items review (Jim)
+* Waffle board review (Jim)
+* Dashboard demo (Philipp)
+* Review priority items for 0.1.0
+* AOB
+
+2. Action items review
+
+Newly completed:
+
+* Jean-Luc: Added wiki page for key design decisions, https://github.com/CubeBrowser/cube-explorer/wiki/Open-Design-Decisions
+* Mark brought up issue found for pcolormesh in cartopy - Philipp believes this has been fixed
+* [ ] **ACTION Philipp**: Check pcolormesh issue in holocube and close it if appropriate
+
+Still in progress:
+
+* Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
+    * Philipp showed example of colormap in colocated pair notebook
+    * Mark has discussed internally with Philip and Niall about having inside cube-browser a standard set of naming conventions and extents/ranges - would like two examples of implementing in project
+    * [ ] **ACTION Jean-Luc**: Add how an item for deciding on how to set library defaults to Open Design Decisions wiki page
+    * Default behavior for data values outside of a manually set colormap range is to clip
+    * Mark wants to have initial defaults for cube-browser and users can override if necessary
+* Philipp: Issue with projection not being correctly inferred for multi-plot layouts
+* Philipp: nbagg issues - cuts off colorbars, etc. because of bounding box issues
+    * Mark says nbagg support is a "nice to have", not required for this phase
+    * [ ] **ACTION Jean-Luc**: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
+* Jim: Overview documentation for getting started with cube-browser
+    * Jean-Luc has a PR setting up sphinx for documentation
+    * Jim has an initial sketch of overview docs to put in after that
+    * Docs will be hosted on a separate repo in the CubeBrowser organization, to avoid bloating the main code repo
+    * Docs infrastructure is based on the notebook building and testing code from IOAM, to allow automated regression testing
+    * Issue: How to run the actual build and deploy jobs?  IOAM uses a privately-funded cloud server running a buildbot, but for now the Met could just launch build/deploy jobs manually
+    * * [ ] **ACTION Jean-Luc**: Document how to build and deploy the documentation manually, making it easier to do so if necessary
+* Mark: Set up 1500 UTC, 0900 CST meeting for April 29
+* Philipp: Dashboards (discussed below)
+
+3. Waffle board review
+
+* Brought naming issue to Mark's attention; reviewing other tasks postponed due to time constraints.
+* [ ] **ACTION Mark**: Decide on package name so that Continuum can make the necessary changes
+
+4. Dashboard demo (Philipp)
+
+* [ ] **ACTION Philipp**: Send notebook with dashboard example to Met with instructions for installing Jupyter extensions
+* Philipp also worked on dynamically creating images for display when needed and in improvements in throttling behavior
+* Need to think of best way to use `Run all` for dashboards, possibly automate to make cleaner switch from notebook to dashboard.  The current approach is fine for now, but we'll need a good way to send someone a notebook and have them be able to view it as a dashboard, and this will eventually be a high priority
+* It's possible to link directly to dashboard view by adding to URL, but this is less crucial, since they want to send files, not pointers
+* [ ] **ACTION Continuum**: Do what we can for now to make launching dashboards less awkward, and file an issue with the appropriate project for anything that's still painful
+* [ ] **ACTION Jean-Luc**: Get dashboard example running on JupyterHub
+
+5. Review priority items for 0.1.0
+
+6. All other business
+
+* Aim to have API no longer in flux to support a major release by end of project
+* Can we make conda recipes available on conda-forge? Philip (Met) is involved with conda-forge, and it may be helpful.  For now all packages used have their own recipes within their github repos, but if we also publish them to conda-forge we can have the packages built automatically
+* [ ] **ACTION Jim:** File issue suggesting publishing on conda-forge.
+* Don't need conda packages to be provided before the sprint; everyone involved is a developer and can work through minor technical issues with using pip and github repos.
 
 
 # 2016-04-05
@@ -44,7 +104,8 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   * [x] **ACTION Continuum**: Jean-Luc schedule time with Mark on Gitter to select subsets of data to focus on in the notebook
   * **Question:** Does Met want tab completion for cubes available in a notebook, which would work if we use a Layout to hold an index to our cubes, or would they rather just use standard dictionaries?  
     **Answer:** Not yet clear; probably best to show both ways and let us decide
-  * [ ] **ACTION Continuum**: Put together and maintain a list of key design decisions (with pros/cons) on the Wiki that we can visit during the upcoming sprint, getting feedback from a larger group so that we can be more certain of our choices
+  * [x] **ACTION Continuum**: Put together and maintain a list of key design decisions (with pros/cons) on the Wiki that we can visit during the upcoming sprint, getting feedback from a larger group so that we can be more certain of our choices.  (https://github.com/CubeBrowser/cube-explorer/wiki/Open-Desig
+n-Decisions)
   * **Question:** What should happen for data cubes that have no name declared, many of which seem not to have any meaningful data?  
     **Answer:** We expect to guide users into fixing the cubes before supplying them to the cube-browser, adding information like names wherever needed.
   * **Question:** Given that many of the names in the sample cubes have fairly long and unwieldy names, is it important to provide an alias/shorthand system, partially to simplify the notebook code but more importantly to avoid formatting issues when objects are labeled with these names in the notebook?  
@@ -62,7 +123,7 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 5. Discuss MVP requirements for the 0.1.0 version:
 
   * [ ] **ACTION Jim:** Provide overview documentation for getting started with with cube browser as a developer - what should people read to get started?
-  * [ ] **ACTION Philipp:** Provide an index to the current notebook examples, plus a wiki page of known issues with brief explanations (mostly just liking to github issues)
+  * [ ] **ACTION Philipp:** Provide an index to the current notebook examples, plus a wiki page of known issues with brief explanations (mostly just linking to github issues)
   * Users will be involved - thinking about plot types and how to lay out plots
   * [ ] **ACTION Mark:** Schedule 1.5-2 hour call on Friday Apr. 29 to wrap up the sprint, to include users in prioritization process (see below)
 
@@ -72,7 +133,7 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   * Philipp demoed how to use paramnb to set up widgets in a notebook to select a dataset and to select specific items to plot from within that dataset
   * Philipp demoed how to launch a Dynamic Dashboard based on that notebook, and how to rearrange the cells on screen to make a useful layout
   * Jean-Luc suggested that if we're using a Parameterized object primarily to hold parameter values that will be used in separate code, we can do that more cleanly by having the paramnb's code cell complete its execution and pass control to the next code cell (which can then read parameter values from that object), rather than suggesting that users embed their code into a callback function in the same cell.  Philipp agreed that this approach would be both simpler for users to code and will let them arrange the widgets on the page more naturally (with less wasted whitespace).
-  * [ ] **ACTION: Philipp:**  send out a notebook to all of us to try out as a dashboard test case, including:
+  * [x] **ACTION: Philipp:**  send out a notebook to all of us to try out as a dashboard test case, including:
     1. A conda environment attached as metadata
     2. Short explanation of how to recreate that environment locally
     3. Instructions for how to launch the notebook as a dashboard
@@ -81,10 +142,10 @@ Attendees: Mark (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 7. All other business
 
   * [x] **ACTION Jim:** Give Mark instructions about how to tag items as required for the sprint.  Instructions: In either waffle.io or the Github interface, just click on "Milestone" and select `0.1.0` (the version number I arbitrarily selected for this sprint) or `Post-v0.1.0`. `0.1.0` thus means "before this sprint starts (if possible)", and `Post-v0.1.0` means "not sure when we'll get to this, but certainly not until the sprint is over".  If you want, you can create another milestone `Someday` to hold things that you don't expect to be in this phase at all, but still want to keep track of.
-  * [ ] **ACTION Mark:** Label all items on the waffle board to be labeled as either `0.1.0`, `Post-v0.1.0`, or possibly `Someday`.
+  * [x] **ACTION Mark:** Label all items on the waffle board to be labeled as either `0.1.0`, `Post-v0.1.0`, or possibly `Someday`.
   * At the end of the sprint, we'll do the same task again, but now sorting into "in this phase (if possible)" (e.g. `0.2.0`) and "for a future phase" (`Post-v0.2.0').
   * [x] **ACTION Jean-Luc:** Add an issue specifically about greatly improving the speed of scrubbing through slider widgets with dynamic maps when the underlying data fetching or plot drawing is slow -- need to make a quick fix before the sprint, whether that means to add throttling to discard events before the last one, or else to rely on an update button.  May need to try out both approaches during the sprint and get user feedback, if there's no clear winner beforehand. (Now issue #39.)
-  * [ ] **ACTION Ryan:** Make a summary of hours spent and remaining in time for the 29 April re-prioritization meeting, to help us be realistic about how much work can be scheduled during the rest of this phase.
+  * [x] **ACTION Ryan:** Make a summary of hours spent and remaining in time for the 29 April re-prioritization meeting, to help us be realistic about how much work can be scheduled during the rest of this phase.
 
 
 # 2016-03-31
