@@ -10,64 +10,62 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
 1. Agenda:
 
-* Action items review (Jim)
-* Waffle board review (Jim)
-* Dashboard demo (Philipp)
-* Review priority items for 0.1.0
-* AOB
+  * Action items review (Jim)
+  * Waffle board review (Jim)
+  * Dashboard demo (Philipp)
+  * Review priority items for 0.1.0
+  * AOB
 
 2. Action items review
 
-Newly completed:
+  Newly completed:
+  * Jean-Luc: Added wiki page for key design decisions, https://github.com/CubeBrowser/cube-explorer/wiki/Open-Design-Decisions
+  * Mark brought up issue found for pcolormesh in cartopy - Philipp believes this has been fixed
+  * [ ] **ACTION Philipp**: Check pcolormesh issue in holocube and close it if appropriate
 
-* Jean-Luc: Added wiki page for key design decisions, https://github.com/CubeBrowser/cube-explorer/wiki/Open-Design-Decisions
-* Mark brought up issue found for pcolormesh in cartopy - Philipp believes this has been fixed
-* [ ] **ACTION Philipp**: Check pcolormesh issue in holocube and close it if appropriate
-
-Still in progress:
-
-* Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
+  Still in progress:
+  * Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
     * Philipp showed example of colormap in colocated pair notebook
     * Mark has discussed internally with Philip and Niall about having inside cube-browser a standard set of naming conventions and extents/ranges - would like two examples of implementing in project
     * [ ] **ACTION Jean-Luc**: Add how an item for deciding on how to set library defaults to Open Design Decisions wiki page
     * Default behavior for data values outside of a manually set colormap range is to clip
     * Mark wants to have initial defaults for cube-browser and users can override if necessary
-* Philipp: Issue with projection not being correctly inferred for multi-plot layouts
-* Philipp: nbagg issues - cuts off colorbars, etc. because of bounding box issues
+  * Philipp: Issue with projection not being correctly inferred for multi-plot layouts
+  * Philipp: nbagg issues - cuts off colorbars, etc. because of bounding box issues
     * Mark says nbagg support is a "nice to have", not required for this phase
     * [ ] **ACTION Jean-Luc**: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
-* Jim: Overview documentation for getting started with cube-browser
+  * Jim: Overview documentation for getting started with cube-browser
     * Jean-Luc has a PR setting up sphinx for documentation
     * Jim has an initial sketch of overview docs to put in after that
     * Docs will be hosted on a separate repo in the CubeBrowser organization, to avoid bloating the main code repo
     * Docs infrastructure is based on the notebook building and testing code from IOAM, to allow automated regression testing
     * Issue: How to run the actual build and deploy jobs?  IOAM uses a privately-funded cloud server running a buildbot, but for now the Met could just launch build/deploy jobs manually
     * * [ ] **ACTION Jean-Luc**: Document how to build and deploy the documentation manually, making it easier to do so if necessary
-* Mark: Set up 1500 UTC, 0900 CST meeting for April 29
-* Philipp: Dashboards (discussed below)
+  * Mark: Set up 1500 UTC, 0900 CST meeting for April 29
+  * Philipp: Dashboards (discussed below)
 
 3. Waffle board review
 
-* Brought naming issue to Mark's attention; reviewing other tasks postponed due to time constraints.
-* [ ] **ACTION Mark**: Decide on package name so that Continuum can make the necessary changes
+  * Brought naming issue to Mark's attention; reviewing other tasks postponed due to time constraints.
+  * [ ] **ACTION Mark**: Decide on package name so that Continuum can make the necessary changes
 
 4. Dashboard demo (Philipp)
 
-* [ ] **ACTION Philipp**: Send notebook with dashboard example to Met with instructions for installing Jupyter extensions
-* Philipp also worked on dynamically creating images for display when needed and in improvements in throttling behavior
-* Need to think of best way to use `Run all` for dashboards, possibly automate to make cleaner switch from notebook to dashboard.  The current approach is fine for now, but we'll need a good way to send someone a notebook and have them be able to view it as a dashboard, and this will eventually be a high priority
-* It's possible to link directly to dashboard view by adding to URL, but this is less crucial, since they want to send files, not pointers
-* [ ] **ACTION Continuum**: Do what we can for now to make launching dashboards less awkward, and file an issue with the appropriate project for anything that's still painful
-* [ ] **ACTION Jean-Luc**: Get dashboard example running on JupyterHub
+  * [ ] **ACTION Philipp**: Send notebook with dashboard example to Met with instructions for installing Jupyter extensions
+  * Philipp also worked on dynamically creating images for display when needed and in improvements in throttling behavior
+  * Need to think of best way to use `Run all` for dashboards, possibly automate to make cleaner switch from notebook to dashboard.  The current approach is fine for now, but we'll need a good way to send someone a notebook and have them be able to view it as a dashboard, and this will eventually be a high priority
+  * It's possible to link directly to dashboard view by adding to URL, but this is less crucial, since they want to send files, not pointers
+  * [ ] **ACTION Continuum**: Do what we can for now to make launching dashboards less awkward, and file an issue with the appropriate project for anything that's still painful
+  * [ ] **ACTION Jean-Luc**: Get dashboard example running on JupyterHub
 
 5. Review priority items for 0.1.0
 
 6. All other business
 
-* Aim to have API no longer in flux to support a major release by end of project
-* Can we make conda recipes available on conda-forge? Philip (Met) is involved with conda-forge, and it may be helpful.  For now all packages used have their own recipes within their github repos, but if we also publish them to conda-forge we can have the packages built automatically
-* [ ] **ACTION Jim:** File issue suggesting publishing on conda-forge.
-* Don't need conda packages to be provided before the sprint; everyone involved is a developer and can work through minor technical issues with using pip and github repos.
+  * Aim to have API no longer in flux to support a major release by end of project
+  * Can we make conda recipes available on conda-forge? Philip (Met) is involved with conda-forge, and it may be helpful.  For now all packages used have their own recipes within their github repos, but if we also publish them to conda-forge we can have the packages built automatically
+  * [ ] **ACTION Jim:** File issue suggesting publishing on conda-forge.
+  * Don't need conda packages to be provided before the sprint; everyone involved is a developer and can work through minor technical issues with using pip and github repos.
 
 
 # 2016-04-05
