@@ -21,7 +21,7 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   Newly completed:
   * Jean-Luc: Added wiki page for key design decisions, https://github.com/CubeBrowser/cube-explorer/wiki/Open-Design-Decisions
   * Mark brought up issue found for pcolormesh in cartopy - Philipp believes this has been fixed
-  * [ ] **ACTION Philipp**: Check pcolormesh issue in holocube and close it if appropriate
+  * [x] **ACTION Philipp**: Check pcolormesh issue in holocube and close it if appropriate
 
   Still in progress:
   * Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
