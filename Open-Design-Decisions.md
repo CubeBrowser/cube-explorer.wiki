@@ -16,11 +16,22 @@ This issue discusses the desired default normalization behaviour. One suggestion
 
 This issue suggests a library of dimension presets with standardized names, units and ranges defined. This could offer a way to easily define normalization ranges. In addition, the user might be able to define their own set of dimension presets at the top of each notebook.
 
-An additional proposal [Consider adding dimension ranges to iris Cube metadata](https://github.com/CubeBrowser/cube-explorer/issues/34) was rejected based on input from the Iris developers.
+* An additional proposal [Consider adding dimension ranges to iris Cube metadata](https://github.com/CubeBrowser/cube-explorer/issues/34) was rejected based on input from the Iris developers.
+
+* Guessing bounds
+
+Our example notebooks currently call `guess_bounds()`, but it seems odd to have to explicitly call something to make a guess.  Should it automatically guess, if no bounds were specified (printing a notice that it's guessing, perhaps?)?  Or should we be trying to make the cubes have sufficient metadata to avoid guessing?
 
 ## Supporting slicing and indexing semantics ([#12](https://github.com/CubeBrowser/cube-explorer/issues/12))
 
 This issue is marked as an enhancement and the decision needs to be made whether ``__getitem__`` should be supported in a way that fits in well with the semantics used in HoloViews.
+
+
+## Constructing HoloMaps from cubes
+
+The example notebooks currently have code like `surface_temperature.to.image(['longitude', 'latitude'])`, which can be confusing because it's not clear what the resulting type is.  Because HoloViews organizes options by type, it's important to know whether this returns hv.Image, hc.Image, or some other type.  [Actually, how do we distinguish options for two Element classes that happen to have the same name but come from different packages?  -- Jim]  We can also write 
+`surface_temperature.to(hc.Image, ['longitude', 'latitude']), which is more explicit, though it's also slightly misleading because it's actually a HoloMap of Image objects that is returned.  It would be nice to have a more succinct way to specify `['longitude','latitude']`, as well -- are there cases where that information can be declared on the cube itself, so that when we make an Image it will automatically be mapped onto those dimensions?  Tricky!
+
 
 ## User experience improvements
 
