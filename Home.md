@@ -1,4 +1,4 @@
-Wiki for the cube-explorer project.
+Live (currently active) pages:
 
 * [[MeetingMinutes]]
 * [[Open Design Decisions]]
