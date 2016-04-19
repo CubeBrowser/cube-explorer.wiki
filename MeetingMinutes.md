@@ -1,8 +1,40 @@
-# 2016-04-18 - 2016-04-29 (draft)
+# 2016-04-29
 
-Met Office Sprint; notes to be added here
+1. Agenda: (draft)
+
+* Overview of sprint outcomes (Mark)
+* Action items review (Jim) ?
+* Waffle board review (Jim) ?
+* Review priority items for remainder of project
+* AOB
 
 
+# 2016-04-19
+
+Attendees: Mark Hedley, Corinne Bosley, Bill Little, Richard Hattersley (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
+
+1. Agenda:
+
+  - Update on sprint progress (Mark)
+  - Naming/hosting issues (Mark)
+
+2. Sprint progress:
+  - Everyone's gotten everything running smoothly, after a few snags
+  - Will need to provide a good way to make everything easily installable, when released (based on conda, presumably!)
+  - Lots of new issues filed, but old ones retired -- everyone's getting down to work.
+
+3. Project name, packages, and hosting
+  - Based on extensive discussions yesterday, cube support will move from `holocube` into HoloViews itself, similar to the current Pandas support and planned xarray support (https://github.com/CubeBrowser/cube-explorer/issues/68)
+  - The remaining contents of `holocube` are geographical in nature, and will move to a new `geoviews` package, with the github repo and the conda/pip packages sharing that name (https://github.com/CubeBrowser/cube-explorer/issues/41)
+  - `geoviews` could live either in SciTools or at IOAM with holoviews.  For now it seems to make the most sense to pair it with holoviews, both because of the documentation (notebook publishing) infrastructure it uses, and because of expected future support for Bokeh-based geographic plotting.
+  - [ ] **ACTION Continuum**: Move repo from CubeBrowser organization to IOAM, and retire CubeBrowser.
+  - [ ] **ACTION Continuum**: Link `geoviews` from within the HoloViews source.
+  - Mark will probably create a cube-browser site within SciTools to host notebooks, dashboards, etc. -- high-level, very Met-specific work built on GeoViews and the new cube support in HoloViews.
+
+5. AOB
+  - [ ] **ACTION Jim**: Jim to check into nbpresent and get Mark some info
+  - [ ] **ACTION Ryan**: Send out summary of remaining hours. 
+  - Next meeting: 29 April (expecting to skip Tuesday's)
 
 # 2016-04-12
 
