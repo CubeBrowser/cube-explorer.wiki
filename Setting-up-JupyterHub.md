@@ -3,13 +3,13 @@ These instructions detail how the metoffice.continuum.io JupyterHub server was c
 
 ## Installing JupyterHub
 
-JupyterHub requires Python3 to run which means we will want to use a Python2 conda environment and install a Python 2 kernel for Jupyter.
+JupyterHub requires Python3 to run so it is installed with ``pip3``.
 
 ```bash
 pip3 install jupyterhub
 ```
 
-Next a Python2 kernel needs to be registered with Jupyter:
+In order to use a Python 2 environment, it is necessary to setup a Python 2 kernel for Jupyter.
 
 ```bash
 conda create -n ipykernel_py2 python=2 ipykernel
