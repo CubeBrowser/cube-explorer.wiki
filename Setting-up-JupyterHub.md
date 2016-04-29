@@ -9,7 +9,7 @@ JupyterHub requires Python3 to run so it is installed with ``pip3``.
 pip3 install jupyterhub
 ```
 
-In order to use a Python 2 environment, it is necessary to setup a Python 2 kernel for Jupyter.
+In order to use a Python 2 environment, it is necessary to setup a Python 2 kernel for Jupyter. Geoviews and HoloViews are Python 2 and 3 compatible so this is not necessary if you wish to use Python 3 exclusively.
 
 ```bash
 conda create -n ipykernel_py2 python=2 ipykernel
