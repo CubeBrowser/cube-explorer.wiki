@@ -78,12 +78,29 @@ http://metoffice.continuum.io:8000/hub/oauth_callback
 
 Now to set up OAUTH with Github, log into your GitHub account, go to your ``Settings`` and then to ``OAuth applications``. Now click on the ``Developer applications`` tab and then ``Register New Application``.
 
-Cube-explorer JupyterHub
+For this particular JupyterHub server the following entries were used:
+
+```
+Application name: Cube-explorer JupyterHub
+Homepage URL: http://metoffice.continuum.io:8000/
+Application description: JupyterHub for [cube-explorer](https://github.com/CubeBrowser/cube-explorer)
+Authorization callback URL: http://metoffice.continuum.io:8000/hub/oauth_callback
+```
+
+Creating this application generates a ``Client ID`` and a ``Client Secret``. These secret strings are then passed in as environment variables into ``jupyterhub`` as follows:
 
 ```bash
 sudo OAUTH_CALLBACK_URL='http://metoffice.continuum.io:8000/hub/oauth_callback' GITHUB_CLIENT_ID='3axxxxxxxxxxxxxxxx37' GITHUB_CLIENT_SECRET='efxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx77' jupyterhub
 ```
 
+## Adding OAuth Users
+
+Even with OAuth, new JupyterHub users need a working directory in ``\home``. To share resources, we also added a ``share`` directory that was symbolically linked into each users home directory.
+
+The following was found to work in order to add a new user with GitHub username ``jupyterhub_user``:
+
+```bash
 sudo adduser jupyterhub_user
 cd jupyterhub_user
 sudo ln -s ../share share
+```
