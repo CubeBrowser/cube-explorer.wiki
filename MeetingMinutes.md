@@ -17,7 +17,7 @@ Attendees: Mark Hedley (Met); Jim, Jean-Luc, Philipp (Continuum)
       - setting up a web site under the cube browser name to showcase it
       - working on deployment issues (setting up notebook sharing, etc.)
       - building up to an announcment that it's ready for use in their community     
-  * [ ] **ACTION Jean-Luc**: Document the setup of JupyterHub as an
+  * [x] **ACTION Jean-Luc**: Document the setup of JupyterHub as an
     example, including authentication (currently using Oauth, also
     interested in options that would work without GitHub accounts)
 
