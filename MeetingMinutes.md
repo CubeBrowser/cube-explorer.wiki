@@ -1,13 +1,44 @@
 # 2016-04-29
 
-1. Agenda: (draft)
+Attendees: Mark Hedley (Met); Jim, Jean-Luc, Philipp (Continuum)
 
-* Overview of sprint outcomes (Mark)
-* Action items review (Jim) ?
-* Waffle board review (Jim) ?
-* Review priority items for remainder of project
-* AOB
+1. Agenda:
 
+  * Summary of progress on sprint
+  * Review priority items for remainder of project
+
+2. Sprint summary
+
+  * Mark: Sprint was very successful; they had good involvement both
+    locally and from partners, and really got their heads around the
+    system and its potential.
+  * They've worked out a good 6-week and 3-month plan:
+      - making good examples
+      - setting up a web site under the cube browser name to showcase it
+      - working on deployment issues (setting up notebook sharing, etc.)
+      - building up to an announcment that it's ready for use in their community     
+  * [ ] **ACTION Jean-Luc**: Document the setup of JupyterHub as an
+    example, including authentication (currently using Oauth, also
+    interested in options that would work without GitHub accounts)
+
+3. Remaining priority items:
+
+  * Jim estimated that 11.5 hours would remain after this meeting,
+    though Ryan is the definitive source for hours calculations
+  * In that time, it is crucial to make a 1.0 release of GeoViews and
+    a 1.5 release of HoloViews, which will be the formal deliverables
+    from this project.
+  * [ ] **ACTION Jim**: Go through the minutes and chase up any small
+    items and make a list of any big remaining ones.
+  * Further expenditure of hours now requires Mark's approval; having Met
+    Office file issues or make comments doesn't necessarily mean that
+    we should use up the hours on those particular tasks -- instead we
+    need to get back to them for approval if it will take more than a
+    few minutes.
+  * [ ] **ACTION Continuum**: Update HoloViews site to announce
+    GeoViews and point to it, for anyone with geo-related applications
+  * [ ] **ACTION Continuum**: Release HoloViews 1.5
+  * [ ] **ACTION Continuum**: Release GeoViews 1.0
 
 # 2016-04-19
 
