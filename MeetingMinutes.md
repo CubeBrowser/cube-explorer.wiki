@@ -18,6 +18,18 @@ Wrap-up; no actual meeting.  Outstanding actions:
   * Jean-Luc: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
   * Jean-Luc: Get dashboard example running on JupyterHub
 
+Future directions to discuss:
+
+  * Lots of work to do on dashboards and deployment -- make it work smoothly, deliver them independently of notebooks, etc.
+  * Optimization: identify bottlenecks across and between projects and address them
+  * Additional interactivity: More direct (widget-based) control over colormaps/normalization/ranges from within the plotting interface
+  * Support for nbagg: work with the nbagg team to improve layouts/boxes to allow improved interactivity
+  * Add server-side downsampling, once nbagg is usable
+  * Add Bokeh support for all geo elements (initially only in Web Mercator, due to Bokeh limitations), to allow for more interactive applications
+  * Provide more extensive documentation, both for new users and for building custom extensions
+  * Implement volumetric plots using threejs (already prototyped for other projects; not yet part of HoloViews)
+  * Add projection support to all HoloViews Elements, to allow seamless overlay of any HoloViews and GeoViews elements
+
 
 # 2016-04-29
 
