@@ -1,3 +1,24 @@
+# 2016-05-03
+
+Wrap-up; no actual meeting.  Outstanding actions:
+
+  * Continuum: Update HoloViews site to announce GeoViews and point to it, for anyone with geo-related applications
+  * Continuum: Release HoloViews 1.5
+  * Continuum: Release GeoViews 1.0
+  * Met: Retire CubeBrowser when appropriate.
+  * Jean-Luc: Document how to build and deploy the documentation manually, making it easier to do so if necessary
+  * Continuum: Do what we can for now to make launching dashboards less awkward, and file an issue with the appropriate project for anything that's still painful
+  * Continuum: Make colorbars visible by default, though of course they can then be turned off
+  * Continuum: Provide overview documentation for getting started with with cube browser as a developer - what should people read to get started?
+  * Philipp: Provide an index to the current notebook examples, plus a wiki page of known issues with brief explanations (mostly just linking to github issues)
+  * Philipp: Open a github issue outlining the key performance-limiting steps for cube data, so that we can evaluate which ones of them will be issues in practice that we need to optimize for.
+  * Jean-Luc: Add documentation for how to add a new HoloViews element
+  * Met: Use the repo's wiki to create a template for a user story
+  * Jean-Luc: Add an item for deciding on how to set library defaults to Open Design Decisions wiki page
+  * Jean-Luc: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
+  * Jean-Luc: Get dashboard example running on JupyterHub
+
+
 # 2016-04-29
 
 Attendees: Mark Hedley (Met); Jim, Jean-Luc, Philipp (Continuum)
@@ -17,8 +38,9 @@ Attendees: Mark Hedley (Met); Jim, Jean-Luc, Philipp (Continuum)
       - setting up a web site under the cube browser name to showcase it
       - working on deployment issues (setting up notebook sharing, etc.)
       - building up to an announcment that it's ready for use in their community     
-  * [x] **ACTION Jean-Luc**: Document the setup of JupyterHub as an
-    example, including authentication (currently using Oauth, also
+  * [x] **ACTION Jean-Luc**: Document the
+    [setup of JupyterHub](https://github.com/CubeBrowser/cube-explorer/wiki/Setting-up-JupyterHub)
+    as an example, including authentication (currently using Oauth, also
     interested in options that would work without GitHub accounts)
 
 3. Remaining priority items:
@@ -28,7 +50,7 @@ Attendees: Mark Hedley (Met); Jim, Jean-Luc, Philipp (Continuum)
   * In that time, it is crucial to make a 1.0 release of GeoViews and
     a 1.5 release of HoloViews, which will be the formal deliverables
     from this project.
-  * [ ] **ACTION Jim**: Go through the minutes and chase up any small
+  * [x] **ACTION Jim**: Go through the minutes and chase up any small
     items and make a list of any big remaining ones.
   * Further expenditure of hours now requires Mark's approval; having Met
     Office file issues or make comments doesn't necessarily mean that
@@ -58,13 +80,13 @@ Attendees: Mark Hedley, Corinne Bosley, Bill Little, Richard Hattersley (Met); J
   - Based on extensive discussions yesterday, cube support will move from `holocube` into HoloViews itself, similar to the current Pandas support and planned xarray support (https://github.com/CubeBrowser/cube-explorer/issues/68)
   - The remaining contents of `holocube` are geographical in nature, and will move to a new `geoviews` package, with the github repo and the conda/pip packages sharing that name (https://github.com/CubeBrowser/cube-explorer/issues/41)
   - `geoviews` could live either in SciTools or at IOAM with holoviews.  For now it seems to make the most sense to pair it with holoviews, both because of the documentation (notebook publishing) infrastructure it uses, and because of expected future support for Bokeh-based geographic plotting.
-  - [ ] **ACTION Continuum**: Move repo from CubeBrowser organization to IOAM, and retire CubeBrowser.
-  - [ ] **ACTION Continuum**: Link `geoviews` from within the HoloViews source.
+  - [x] **ACTION Continuum**: Move repo from CubeBrowser organization to IOAM, and retire CubeBrowser.
+  - [ ] **ACTION Met**: Retire CubeBrowser when appropriate.
   - Mark will probably create a cube-browser site within SciTools to host notebooks, dashboards, etc. -- high-level, very Met-specific work built on GeoViews and the new cube support in HoloViews.
 
 5. AOB
-  - [ ] **ACTION Jim**: Jim to check into nbpresent and get Mark some info
-  - [ ] **ACTION Ryan**: Send out summary of remaining hours. 
+  - [x] **ACTION Jim**: Jim to check into nbpresent and get Mark some info
+  - [x] **ACTION Ryan**: Send out summary of remaining hours. 
   - Next meeting: 29 April (expecting to skip Tuesday's)
 
 # 2016-04-12
@@ -90,7 +112,7 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   * Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
     * Philipp showed example of colormap in colocated pair notebook
     * Mark has discussed internally with Philip and Niall about having inside cube-browser a standard set of naming conventions and extents/ranges - would like two examples of implementing in project
-    * [ ] **ACTION Jean-Luc**: Add how an item for deciding on how to set library defaults to Open Design Decisions wiki page
+    * [ ] **ACTION Jean-Luc**: Add an item for deciding on how to set library defaults to Open Design Decisions wiki page
     * Default behavior for data values outside of a manually set colormap range is to clip
     * Mark wants to have initial defaults for cube-browser and users can override if necessary
   * Philipp: Issue with projection not being correctly inferred for multi-plot layouts
@@ -110,11 +132,11 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 3. Waffle board review
 
   * Brought naming issue to Mark's attention; reviewing other tasks postponed due to time constraints.
-  * [ ] **ACTION Mark**: Decide on package name so that Continuum can make the necessary changes
+  * [x] **ACTION Mark**: Decide on package name so that Continuum can make the necessary changes
 
 4. Dashboard demo (Philipp)
 
-  * [ ] **ACTION Philipp**: Send notebook with dashboard example to Met with instructions for installing Jupyter extensions
+  * [x] **ACTION Philipp**: Send notebook with dashboard example to Met with instructions for installing Jupyter extensions
   * Philipp also worked on dynamically creating images for display when needed and in improvements in throttling behavior
   * Need to think of best way to use `Run all` for dashboards, possibly automate to make cleaner switch from notebook to dashboard.  The current approach is fine for now, but we'll need a good way to send someone a notebook and have them be able to view it as a dashboard, and this will eventually be a high priority
   * It's possible to link directly to dashboard view by adding to URL, but this is less crucial, since they want to send files, not pointers
@@ -127,7 +149,7 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
 
   * Aim to have API no longer in flux to support a major release by end of project
   * Can we make conda recipes available on conda-forge? Philip (Met) is involved with conda-forge, and it may be helpful.  For now all packages used have their own recipes within their github repos, but if we also publish them to conda-forge we can have the packages built automatically
-  * [ ] **ACTION Jim:** File issue suggesting publishing on conda-forge.
+  * [x] **ACTION Jim:** File issue suggesting publishing on conda-forge. (#73)
   * Don't need conda packages to be provided before the sprint; everyone involved is a developer and can work through minor technical issues with using pip and github repos.
 
 
@@ -172,21 +194,21 @@ n-Decisions)
   * **Question:** Given that many of the names in the sample cubes have fairly long and unwieldy names, is it important to provide an alias/shorthand system, partially to simplify the notebook code but more importantly to avoid formatting issues when objects are labeled with these names in the notebook?  
     **Answer:** For now, let's leave data cube names exactly as they are declared in the cube, including underscores, etc., so that they unambiguously refer to the specific quantities declared.  We can revisit this issue later, perhaps in the context of exporting visualizations for external use.
   * **Issue:** There are a lot of conventions that people generally follow for expected ranges, plot types, colormaps, etc.  HoloViews has extensive support for defining such defaults, but we'll need examples of how to do it to see if the existing support is sufficient for this work.
-  * [ ] **ACTION Continuum**: Come up with 3-4 examples of providing default colormaps for certain plot types, providing expected ranges of certain dimensions, etc.
+  * [x] **ACTION Continuum**: Come up with 3-4 examples of providing default colormaps for certain plot types, providing expected ranges of certain dimensions, etc.
   * **Issue:** Current notebooks show warped plots, probably because the coastlines are declared in a different projection than data on which they are overlaid.  
-  * [ ] **ACTION Philipp**: Declare GeoFeature to be an annotation, to see if that's sufficient for plots to be shown in their native (typically rectangularly shaped) projection.  If that takes care of everything, great; otherwise file an issue asking Mark for sample code for extracting and applying the native projection.
+  * [x] **ACTION Philipp**: Declare GeoFeature to be an annotation, to see if that's sufficient for plots to be shown in their native (typically rectangularly shaped) projection.  If that takes care of everything, great; otherwise file an issue asking Mark for sample code for extracting and applying the native projection.
   * [ ] **ACTION Continuum**: Make colorbars visible by default, though of course they can then be turned off
-  * [ ] **ACTION Continuum**: Investigate making `nbagg` the default Matplotlib backend to provide interactivity.  In other projects requiring interactivity, we have used Bokeh because it provides much more powerful capabilities, but nbagg should provide at least some interactivity in a way compatible with cartopy.  nbagg is already supported by adding `%output backend='matplotlib:nbagg'` after `hv.notebook_extension()` in any notebook; e.g. try it on `Introduction.ipynb` in the holoviews distribution.  Issues:
+  * [x] **ACTION Continuum**: Investigate making `nbagg` the default Matplotlib backend to provide interactivity.  In other projects requiring interactivity, we have used Bokeh because it provides much more powerful capabilities, but nbagg should provide at least some interactivity in a way compatible with cartopy.  nbagg is already supported by adding `%output backend='matplotlib:nbagg'` after `hv.notebook_extension()` in any notebook; e.g. try it on `Introduction.ipynb` in the holoviews distribution.  Issues:
     1. Though the plot sizing looks fine for Introduction.ipynb, when tried today with a GeoFeature from the co-located cube example, the plot was very small with a lot of whitespace around it.
     2. The "Figure 1" bar across the top is distracting; is there a way to remove that?
     3. Not sure if the toolbar can be moved to be vertical along the left or right side, to be less distracting?
 
 5. Discuss MVP requirements for the 0.1.0 version:
 
-  * [ ] **ACTION Jim:** Provide overview documentation for getting started with with cube browser as a developer - what should people read to get started?
+  * [ ] **ACTION Continuum:** Provide overview documentation for getting started with with cube browser as a developer - what should people read to get started?
   * [ ] **ACTION Philipp:** Provide an index to the current notebook examples, plus a wiki page of known issues with brief explanations (mostly just linking to github issues)
   * Users will be involved - thinking about plot types and how to lay out plots
-  * [ ] **ACTION Mark:** Schedule 1.5-2 hour call on Friday Apr. 29 to wrap up the sprint, to include users in prioritization process (see below)
+  * [x] **ACTION Mark:** Schedule 1.5-2 hour call on Friday Apr. 29 to wrap up the sprint, to include users in prioritization process (see below)
 
 6. Philipp demo of using widgets to control subsequent content and Dynamic Dashboards
 
@@ -198,7 +220,7 @@ n-Decisions)
     1. A conda environment attached as metadata
     2. Short explanation of how to recreate that environment locally
     3. Instructions for how to launch the notebook as a dashboard
-  * [ ] **ACTION: All:** Once notebook to run as a dashboard has been received, try it out and file issues about rough edges or ideas for how to use such dashboards in the project
+  * [x] **ACTION: All:** Once notebook to run as a dashboard has been received, try it out and file issues about rough edges or ideas for how to use such dashboards in the project
 
 7. All other business
 
@@ -464,7 +486,7 @@ Next steps:
     * Use Wiki to show relations between Iris and HoloViews and recommendations for what to use
 1. Put action items and notes in shareable place for all to see
 1. [x] **ACTION Philipp:** continue documenting code and notebook
-1. [ ] **ACTION Jean-Luc:** Jean-Luc brought up that there is no documentation yet about how to add a new HoloViews element
+1. [ ] **ACTION Jean-Luc:** Add documentation for how to add a new HoloViews element
     * Create documentation on HoloViews website around general element
     * Create documentation on Cube Explorer for geo-specific element example that points to HoloViews documentation
 1. [x] **ACTION Jim:** Check with Met Office about posting meeting minutes to repository Wiki
