@@ -14,9 +14,6 @@ Wrap-up; no actual meeting.  Outstanding actions:
   * Philipp: Open a github issue outlining the key performance-limiting steps for cube data, so that we can evaluate which ones of them will be issues in practice that we need to optimize for.
   * Jean-Luc: Add documentation for how to add a new HoloViews element
   * Met: Use the repo's wiki to create a template for a user story
-  * Jean-Luc: Add an item for deciding on how to set library defaults to Open Design Decisions wiki page
-  * Jean-Luc: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
-  * Jean-Luc: Get dashboard example running on JupyterHub
 
 Future directions to discuss:
 
@@ -124,13 +121,13 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   * Jean-Luc: 3-4 examples of providing default colormaps for certain plot types
     * Philipp showed example of colormap in colocated pair notebook
     * Mark has discussed internally with Philip and Niall about having inside cube-browser a standard set of naming conventions and extents/ranges - would like two examples of implementing in project
-    * [ ] **ACTION Jean-Luc**: Add an item for deciding on how to set library defaults to Open Design Decisions wiki page
+    * [x] **ACTION Jean-Luc**: Add an item for deciding on how to set library defaults to Open Design Decisions wiki page [Superseded by new presets system; 30 Apr 2016]
     * Default behavior for data values outside of a manually set colormap range is to clip
     * Mark wants to have initial defaults for cube-browser and users can override if necessary
   * Philipp: Issue with projection not being correctly inferred for multi-plot layouts
   * Philipp: nbagg issues - cuts off colorbars, etc. because of bounding box issues
     * Mark says nbagg support is a "nice to have", not required for this phase
-    * [ ] **ACTION Jean-Luc**: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project
+    * [x] **ACTION Jean-Luc**: Make a simple test case to file as an issue with the nbagg team, if that's feasible; Mark has a contact there who may be able to push it forward outside of the scope of this project [superseded 1 May 2016 by changes to improve nbagg layout; now up to Mark to follow up with nbagg group]
   * Jim: Overview documentation for getting started with cube-browser
     * Jean-Luc has a PR setting up sphinx for documentation
     * Jim has an initial sketch of overview docs to put in after that
@@ -153,7 +150,7 @@ Attendees: Mark, Bill (Met); Jim, Jean-Luc, Philipp, Ryan (Continuum)
   * Need to think of best way to use `Run all` for dashboards, possibly automate to make cleaner switch from notebook to dashboard.  The current approach is fine for now, but we'll need a good way to send someone a notebook and have them be able to view it as a dashboard, and this will eventually be a high priority
   * It's possible to link directly to dashboard view by adding to URL, but this is less crucial, since they want to send files, not pointers
   * [ ] **ACTION Continuum**: Do what we can for now to make launching dashboards less awkward, and file an issue with the appropriate project for anything that's still painful
-  * [ ] **ACTION Jean-Luc**: Get dashboard example running on JupyterHub
+  * [x] **ACTION Jean-Luc**: Get dashboard example running on JupyterHub [Abandoned for now; focused on getting it running on each laptop during the sprint]
 
 5. Review priority items for 0.1.0
 
